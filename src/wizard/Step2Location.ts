@@ -3,7 +3,7 @@ import { renderNextButton } from '../lib/dom';
 
 const LOC_KEY = 'cmt_location';
 
-function loadSaved(): Location | null {
+export function loadSavedLocation(): Location | null {
   try {
     const raw = localStorage.getItem(LOC_KEY);
     if (!raw) return null;
@@ -34,7 +34,7 @@ export class Step2Location {
     this.body = body;
     this.footer = footer;
     this.onNext = onNext;
-    this.current = loadSaved();
+    this.current = loadSavedLocation();
     this.render();
   }
 
