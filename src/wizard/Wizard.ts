@@ -3,7 +3,7 @@ import { type Location } from '../lib/astronomy';
 import { requireElement } from '../lib/dom';
 import { AboutModal } from './AboutModal';
 import { Step1Welcome } from './Step1Welcome';
-import { Step2Location } from './Step2Location';
+import { Step2Location, loadSavedLocation } from './Step2Location';
 import { Step3PolarAlignment } from './Step3PolarAlignment';
 import { Step4Obstacles } from './Step4Obstacles';
 import { Step5Stars } from './Step5Stars';
@@ -25,7 +25,7 @@ export class Wizard {
     this.root = root;
     this.state = {
       step: 1,
-      location: null,
+      location: loadSavedLocation(),
       profile: loadProfile(),
     };
     this.render();
